@@ -8,6 +8,9 @@ on:
 jobs:
   android:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skydreams-nativo
     steps:
       - uses: actions/checkout@v4
       - name: SDK Android
@@ -23,10 +26,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SkydreamsGara-FireTV-APK
-          path: dist/SkydreamsGara.apk
+          path: skydreams-nativo/dist/SkydreamsGara.apk
 
   desktop:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: skydreams-nativo
     steps:
       - uses: actions/checkout@v4
       - name: Dipendenze
@@ -45,4 +51,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: SkydreamsGara-Windows-Linux
-          path: dist/
+          path: skydreams-nativo/dist/
