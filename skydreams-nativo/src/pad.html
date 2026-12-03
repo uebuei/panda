@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#2b6fd6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Skydreams Pad</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,#4aa3ff,#2b6fd6 55%,#7b4ad6);color:#fff}
+#top{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(0,0,0,.18)}
+#badge{min-width:46px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;background:#888;color:#111;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#st{flex:1;font-size:13px;font-weight:700;line-height:1.15;opacity:.95;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tb{height:38px;padding:0 10px;border:0;border-radius:12px;background:rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:14px}
+.tb.on{background:#ffd24d;color:#13315c}
+#pad{position:absolute;left:0;right:0;top:52px;bottom:0;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.lay{position:absolute;inset:12px;display:none}
+.lay.on{display:flex}
+.b{border:0;border-radius:22px;color:#13315c;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25);font-size:20px;line-height:1.05}
+.b small{font-size:12px;font-weight:800;opacity:.7;margin-top:4px}
+.b.dn{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25);filter:brightness(.88)}
+.bA{background:#5be37a}.bB{background:#ffb02e}.bOK{background:#5be37a}.bBK{background:#ff7a7a}
+/* joystick */
+#lay-joy{gap:14px;align-items:center;justify-content:space-between}
+#dpad{position:relative;width:min(46vw,60vh);height:min(46vw,60vh);max-width:340px;max-height:340px}
+#dpad .d{position:absolute;width:36%;height:36%;font-size:30px}
+#dpad .dl{left:0;top:32%}#dpad .dr{right:0;top:32%}#dpad .du{left:32%;top:0}#dpad .dd{left:32%;bottom:0}
+#dpad .dc{position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:rgba(0,0,0,.12)}
+#abx{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(44vw,62vh);max-width:340px}
+#abx .b{aspect-ratio:1;border-radius:50%;font-size:34px}
+#abx .bA{transform:translateY(-22%)}#abx .bA.dn{transform:translateY(calc(-22% + 4px))}
+/* grandi */
+#lay-big{gap:12px}
+#lay-big .half{flex:1;display:flex;gap:12px}
+#lay-big .b{flex:1;font-size:44px}
+#lay-big .col{flex:1;display:flex;flex-direction:column;gap:12px}
+/* menu */
+#lay-menu{gap:18px;align-items:center;justify-content:space-between}
+#mok{display:flex;flex-direction:column;gap:14px;width:min(40vw,60vh);max-width:320px}
+#mok .b{height:min(24vh,120px);font-size:26px}
+#tiltbar{position:absolute;left:12px;right:12px;bottom:10px;height:10px;border-radius:5px;background:rgba(0,0,0,.2);display:none}
+#tiltdot{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:#ffd24d;left:calc(50% - 8px)}
+#msg{position:absolute;inset:52px 0 0 0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:20px;font-weight:800;padding:20px;background:rgba(20,40,90,.85)}
+@media (orientation:portrait){
+ #lay-joy,#lay-menu{flex-direction:column;justify-content:space-around}
+ #dpad{width:min(78vw,40vh);height:min(78vw,40vh)}
+ #abx,#mok{width:min(78vw,40vh)}
+ #lay-big{flex-direction:column}
+}
+</style></head><body>
+<div id="top"><div id="badge">?</div><div id="st">Connessione…</div>
+<button class="tb" id="bLay">🕹 Grandi</button><button class="tb" id="bTilt">📐 Inclina</button><button class="tb" id="bFs">⛶</button></div>
+<div id="pad">
+ <div class="lay" id="lay-joy">
+  <div id="dpad"><div class="dc"></div>
+   <button class="b d dl" data-k="L">◀</button><button class="b d dr" data-k="R">▶</button>
+   <button class="b d du" data-k="A">▲</button><button class="b d dd" data-k="B">▼</button></div>
+  <div id="abx"><button class="b bB" data-k="B">B<small>oggetto</small></button><button class="b bA" data-k="A">A<small>salta</small></button></div>
+ </div>
+ <div class="lay" id="lay-big">
+  <div class="half" id="bigSteer"><button class="b" data-k="L">◀</button><button class="b" data-k="R">▶</button></div>
+  <div class="col"><button class="b bA" data-k="A">▲<small>SALTA</small></button><button class="b bB" data-k="B">🎁<small>OGGETTO</small></button></div>
+ </div>
+ <div class="lay" id="lay-menu">
+  <div id="dpad2" style="position:relative;width:min(46vw,60vh);height:min(46vw,60vh);max-width:340px;max-height:340px">
+   <button class="b" data-k="L" style="position:absolute;left:0;top:32%;width:36%;height:36%;font-size:30px">◀</button>
+   <button class="b" data-k="R" style="position:absolute;right:0;top:32%;width:36%;height:36%;font-size:30px">▶</button>
+   <button class="b" data-k="U" style="position:absolute;left:32%;top:0;width:36%;height:36%;font-size:30px">▲</button>
+   <button class="b" data-k="D" style="position:absolute;left:32%;bottom:0;width:36%;height:36%;font-size:30px">▼</button></div>
+  <div id="mok"><button class="b bOK" data-k="O">OK</button><button class="b bBK" data-k="X">↩ Indietro</button></div>
+ </div>
+ <div id="tiltbar"><div id="tiltdot"></div></div>
+</div>
+<div id="msg">Connessione al gioco…</div>
+<script>
+const $=id=>document.getElementById(id);
+const COLS=['#ffd24d','#4fd0ff','#ff6b9d','#8dff6b'];
+let ws=null,slot=-1,mode='m',lay=localStorage.getItem('sd_lay')||'joy',tilt=false,lastTilt=0,tiltOk=false;
+const pid=localStorage.getItem('sd_pid')||(()=>{const v=Math.random().toString(36).slice(2,10);localStorage.setItem('sd_pid',v);return v})();
+function send(s){if(ws&&ws.readyState===1)ws.send(s)}
+function show(){
+ for(const l of ['joy','big','menu'])$('lay-'+l).classList.toggle('on',(mode==='m'?'menu':lay)===l);
+ $('bLay').textContent=lay==='joy'?'🕹 Grandi':'🎮 Joystick';
+ $('bLay').style.display=mode==='m'?'none':'';
+ $('tiltbar').style.display=tilt&&mode!=='m'?'block':'none';
+ if(tilt&&lay==='big')$('bigSteer').style.visibility='hidden';else $('bigSteer').style.visibility='';
+}
+function connect(){
+ try{ws=new WebSocket('ws://'+location.host+'/ws')}catch(e){setTimeout(connect,1500);return}
+ ws.onopen=()=>{send('h'+pid);$('msg').style.display='none';$('st').textContent='Collegato'};
+ ws.onmessage=e=>{const m=e.data;
+  if(m[0]==='S'){slot=+m.slice(1);$('badge').textContent='G'+(slot+1);$('badge').style.background=COLS[slot];$('st').textContent='Giocatore '+(slot+1)+(mode==='m'?' · menu':' · gara')}
+  else if(m[0]==='M'){mode=m[1];show();if(slot>=0)$('st').textContent='Giocatore '+(slot+1)+(mode==='m'?' · menu':' · gara')}
+  else if(m[0]==='F'){$('msg').style.display='flex';$('msg').textContent='Ci sono già 4 telefoni collegati'}
+  else if(m[0]==='V'){try{navigator.vibrate(+m.slice(1))}catch(e){}}};
+ ws.onclose=()=>{$('msg').style.display='flex';$('msg').textContent='Collegamento perso… riprovo';ws=null;setTimeout(connect,1200)};
+}
+// tasti: più dita, scorrimento tra tasti vicini (es. da ◀ a ▶ senza alzare il dito)
+const held={},fingers={};
+function setKey(k,on){const n=(held[k]||0)+(on?1:-1);held[k]=Math.max(0,n);
+ if(on&&held[k]===1){send('k'+k+'1');try{navigator.vibrate(12)}catch(e){}}
+ if(!on&&held[k]===0)send('k'+k+'0');
+ document.querySelectorAll('[data-k="'+k+'"]').forEach(b=>b.classList.toggle('dn',held[k]>0))}
+function keyAt(x,y){const el=document.elementFromPoint(x,y);const b=el&&el.closest('[data-k]');return b&&b.offsetParent?b.dataset.k:null}
+function tch(e){e.preventDefault();
+ for(const t of e.changedTouches){const id=t.identifier;
+  const k=(e.type==='touchend'||e.type==='touchcancel')?null:keyAt(t.clientX,t.clientY);
+  if(fingers[id]!==k){if(fingers[id])setKey(fingers[id],false);if(k)setKey(k,true);if(k)fingers[id]=k;else delete fingers[id]}}}
+for(const ev of ['touchstart','touchmove','touchend','touchcancel'])$('pad').addEventListener(ev,tch,{passive:false});
+let mk=null;$('pad').addEventListener('mousedown',e=>{mk=keyAt(e.clientX,e.clientY);if(mk)setKey(mk,true)});
+addEventListener('mouseup',()=>{if(mk)setKey(mk,false);mk=null});
+$('bLay').onclick=()=>{lay=lay==='joy'?'big':'joy';localStorage.setItem('sd_lay',lay);show()};
+$('bFs').onclick=()=>{const d=document.documentElement;try{(d.requestFullscreen||d.webkitRequestFullscreen).call(d).then(()=>{try{screen.orientation.lock('landscape')}catch(e){}}).catch(()=>{})}catch(e){}};
+// inclinazione del telefono (in molti browser funziona solo con https: se non arrivano dati lo segnaliamo)
+function onMotion(e){const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;tiltOk=true;if(!tilt||mode==='m')return;
+ const land=Math.abs(window.orientation||0)===90||(screen.orientation&&/landscape/.test(screen.orientation.type));
+ let a=land?Math.atan2(g.y,Math.abs(g.x)||1)*57.3:Math.atan2(-g.x,Math.abs(g.y)||1)*57.3;
+ if((window.orientation||0)===-90||(screen.orientation&&screen.orientation.type==='landscape-secondary'))a=-a;
+ let v=Math.abs(a)<3?0:Math.max(-1,Math.min(1,(a-Math.sign(a)*3)/25));
+ lastTilt=lastTilt*.55+v*.45;$('tiltdot').style.left='calc('+(50+lastTilt*48)+'% - 8px)';send('s'+lastTilt.toFixed(2))}
+addEventListener('devicemotion',onMotion);
+$('bTilt').onclick=async()=>{
+ if(!tilt&&typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission){try{await DeviceMotionEvent.requestPermission()}catch(e){}}
+ tilt=!tilt;$('bTilt').classList.toggle('on',tilt);if(!tilt)send('s');show();
+ if(tilt)setTimeout(()=>{if(!tiltOk){tilt=false;$('bTilt').classList.remove('on');show();alert('Il browser non dà il sensore di inclinazione su questa pagina (serve https). Usa i tasti.')}},1200)};
+setInterval(()=>send('p'),3000);
+show();connect();
+</script></body></html>

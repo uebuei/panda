@@ -1,0 +1,102 @@
+SKYDREAMS GARA - VERSIONE NATIVA (Fire TV, Raspberry Pi, Windows, Linux)
+=========================================================================
+
+Stesso gioco della versione web (8 piloti, 4 piste incrociate, oggetti, schermo diviso
+fino a 4 giocatori, telefoni come joypad), riscritto in C con raylib: leggerissimo,
+pensato per girare fluido anche sulla Fire TV Stick più vecchia.
+
+Su quali Fire TV funziona
+-------------------------
+SI'  Fire TV Stick 1ª generazione (2014) e 2ª generazione / Basic Edition (Fire OS 5)
+SI'  Fire TV Stick 3ª gen, Lite, 4K, 4K Max, 4K Plus, Fire TV Cube, TV con Fire TV
+     integrato (Fire OS 6, 7, 8)
+NO   Fire TV Stick 4K Select (2025) e Fire TV Stick HD del 2026: usano Vega OS, che non
+     installa nessuna app Android. Per capirlo: Impostazioni > La mia Fire TV >
+     Informazioni: se la versione del sistema inizia con "1." è Vega OS.
+L'APK contiene sia la versione a 32 bit (Stick vecchie) sia quella a 64 bit (modelli nuovi).
+La grafica si adatta da sola: sulle Stick più vecchie la risoluzione interna scende in
+automatico (nel menu: Grafica > Auto). Se va a scatti scegli "Bassa".
+
+1) OTTENERE L'APK (una volta sola, gratis, con GitHub)
+------------------------------------------------------
+L'APK si costruisce sui server di GitHub, che hanno già tutti gli strumenti Android.
+ a. Crea un account su github.com (se non l'hai) e poi un repository nuovo ("New").
+ b. Nel repository: "uploading an existing file", trascina TUTTO il contenuto di questa
+    cartella (assets, src, tools, android, Makefile, LEGGIMI.txt...) e premi "Commit".
+    Attenzione: il browser a volte salta la cartella nascosta ".github". Se dopo il
+    caricamento non vedi ".github/workflows/build.yml", crealo a mano:
+    "Add file" > "Create new file", come nome scrivi .github/workflows/build.yml
+    e incolla il contenuto del file che trovi in questa cartella.
+ c. Vai nella scheda "Actions": parte "Costruisci Skydreams Gara" (5-10 minuti).
+ d. A lavoro finito apri l'esecuzione e scarica "SkydreamsGara-FireTV-APK"
+    (è uno zip con dentro SkydreamsGara.apk). Nello stesso posto trovi anche
+    "SkydreamsGara-Windows-Linux".
+ Ogni volta che modifichi un file su GitHub, l'APK viene ricostruito da solo.
+
+2) INSTALLARE SULLA FIRE TV
+---------------------------
+ a. Fire TV: Impostazioni > La mia Fire TV > Opzioni sviluppatore >
+    "App da fonti sconosciute" (o "Installa app sconosciute" > Downloader) = SI'.
+    Se "Opzioni sviluppatore" non c'è: Impostazioni > La mia Fire TV > Informazioni,
+    premi 7 volte sul nome del dispositivo.
+ b. Metodo semplice: installa l'app "Downloader" (gratis, dall'Appstore), carica
+    SkydreamsGara.apk su un indirizzo raggiungibile (es. Google Drive con link
+    pubblico, o il tuo sito) e aprilo con Downloader.
+    Metodo dal PC: abilita "Debug ADB" nelle stesse opzioni, poi dal PC:
+        adb connect IP-DELLA-FIRETV
+        adb install -r SkydreamsGara.apk
+ c. Il gioco compare tra le app ("Skydreams Gara"). Gli aggiornamenti si installano
+    sopra la versione precedente (stessa firma), i record restano.
+
+3) MENU E COMANDI
+-----------------
+Il menu è una sola schermata, pensata per la TV. Sempre: ◀ ▶ cambia la riga evidenziata,
+▲ ▼ passa da una riga all'altra (Pilota, Colore, Giocatori, VIA!/Opzioni), OK = VIA! da
+qualunque riga. Avversari, grafica, musica, crediti ed Esci sono in "Opzioni" (anche tasto ☰).
+Il QR per i telefoni è sempre visibile a destra, con chi usa cosa (G1, G2...).
+
+Telecomando Fire TV:  ◀ ▶ sterzo · tasto centrale o ▲ = salto · ▼ o Play/Pausa = oggetto
+                      ☰ = pausa · Indietro in gara = torna al menu
+                      Indietro nel menu = chiede se uscire dal gioco · nel menu: frecce + tasto centrale
+Joypad (Bluetooth/USB): levetta o croce = sterzo · A = salto · B/X = oggetto · Start = pausa
+Tastiera (PC):  G1 frecce (su = salto, giù/Invio/E = oggetto) · G2 W A S D · G3 I J K L
+                · G4 tastierino 8 4 6 5 · Esc = pausa
+Mouse (PC, G1):  come nel gioco web, la posizione del puntatore sterza (centro = dritto),
+                 tasto sinistro = salto, tasto destro = oggetto. Si attiva muovendo il mouse.
+Mouse nel menu (PC) e dita sul telefono: si clicca/tocca direttamente su frecce, colori,
+                 numero di giocatori, VIA!, Opzioni e sui pulsanti delle finestre.
+Telefono Android: in gara compaiono quattro tasti trasparenti (< > a sinistra,
+                 OGGETTO e SALTO a destra) appena si tocca lo schermo.
+Pausa: pulsante "Pausa" in basso a sinistra (o Esc / ☰ / Start). Dalla pausa
+       si accendono e spengono musica ed effetti sonori, si ricomincia o si torna al menu.
+Telefono:  nel menu scegli "Telefono", inquadra il QR (telefono sulla STESSA Wi-Fi della
+           Fire TV / del PC). Si apre il pad nel browser: 1° telefono = G1, 2° = G2...
+           Layout "Joystick" o "Grandi". Niente internet: tutto resta in casa.
+Con più giocatori ogni telefono è il suo giocatore; telecomando e joypad vanno, in ordine,
+ai giocatori che non hanno un telefono (il menu mostra chi usa cosa).
+
+4) RASPBERRY PI 3 B+ CON RETROPIE
+---------------------------------
+Copia questa cartella sul Pi (es. con una chiavetta o via rete) e da terminale
+(F4 in EmulationStation, oppure via SSH):
+    cd skydreams-nativo && bash tools/build_pi.sh
+Lo script installa i pacchetti, compila raylib e il gioco e lo aggiunge a "Ports".
+Se manca il driver grafico KMS te lo propone (riga dtoverlay=vc4-fkms-v3d): dopo il
+riavvio rilancia lo script. Per uscire dal gioco: menu > Esci.
+
+5) PC
+-----
+Windows: SkydreamsGara.exe (un solo file, nessuna installazione).
+Linux:   ./skydreams-linux     (oppure: make RAYLIB=/percorso/raylib/src)
+Se Windows chiede il permesso di rete, consentilo: serve per i telefoni.
+Se il telefono resta su una pagina bianca (la finestra del firewall è stata chiusa o la
+rete di casa è impostata come "pubblica"): avvia una volta consenti_telefono.bat, che sta
+nella stessa cartella del gioco, e rispondi Sì. Poi riavvia il gioco.
+Se ancora non va: controlla che il telefono sia sulla stessa Wi-Fi del PC (non sulla rete
+"ospiti", che spesso isola i dispositivi) e che il dato mobile non lo stia sostituendo.
+
+Crediti (CC-BY-4.0): Panda "FIAT panda en cours" Configcars/maxipub · Vespa "Vespa 50
+Special" danilo2222255 · Ape "Ape Car Piaggio" arca_done · Matiz "Goofy looking car -
+Daewoo Matiz" SketchFabFan · Tuk Tuk "Chennai Auto" Mithun_Rajan · arcobaleno "Rainbow"
+sirkitree · emoji Twemoji · caratteri Lilita One e Nunito (OFL) · gioco originale
+Skydreams di Frank Force (KilledByAPixel) · raylib (zlib) · qrcodegen di Nayuki (MIT).
